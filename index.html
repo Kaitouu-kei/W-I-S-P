@@ -1,51 +1,79 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ferretería El Roble</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototipo</title>
+    <!-- Importar estilos y librería xterm.js desde CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
+    <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <h1>Ferretería El Roble</h1>
-    <p>Herramientas y materiales para tu hogar y tu obra, en Valdivia</p>
-  </header>
 
-  <nav>
-    <a href="#productos">Productos</a>
-    <a href="#horarios">Horarios</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+    <!-- Selector de modo -->
+    <div id="modoBarra" class="modo-barra">
+        <button id="btnModoPro" class="btn-modo" aria-pressed="false" title="Botones de diagnóstico, script .txt y guardado en PDF o RTF">Modo profesional</button>
+        <button id="btnModoLab" class="btn-modo" aria-pressed="false" title="Sin inyección de comandos ni guardado RTF; inicia siempre en CLI">Modo laboratorio</button>
+        <span id="modoAyuda" class="modo-ayuda">Elige un modo para comenzar.</span>
+    </div>
 
-  <main>
-    <section id="productos">
-      <h2>Nuestros productos</h2>
-      <ul>
-        <li>Herramientas manuales y eléctricas</li>
-        <li>Pinturas y barnices</li>
-        <li>Materiales de construcción básicos</li>
-        <li>Artículos de electricidad y plomería</li>
-      </ul>
-    </section>
+    <div id="toolbar" class="toolbar">
+        <label for="baudRate">Velocidad (baud):</label>
+        <select id="baudRate">
+            <option value="1200">1200</option>
+            <option value="2400">2400</option>
+            <option value="4800">4800</option>
+            <option value="9600" selected>9600</option>
+            <option value="14400">14400</option>
+            <option value="19200">19200</option>
+            <option value="28800">28800</option>
+            <option value="38400">38400</option>
+            <option value="57600">57600</option>
+            <option value="115200">115200</option>
+            <option value="230400">230400</option>
+        </select>
 
-    <section id="horarios">
-      <h2>Horarios de atención</h2>
-      <p>Lunes a viernes: 9:00 - 19:00</p>
-      <p>Sábado: 9:30 - 14:00</p>
-      <p>Domingo: cerrado</p>
-    </section>
+        <label for="dataBits">Bits de datos:</label>
+        <select id="dataBits">
+            <option value="8" selected>8</option>
+            <option value="7">7</option>
+        </select>
 
-    <section id="contacto">
-      <h2>Contacto</h2>
-      <p>Dirección: [Calle ejemplo], Valdivia, Chile</p>
-      <p>Teléfono: [+56 9 xxxx xxxx]</p>
-      <p>Correo: contacto@ferreteriaelroble.cl</p>
-    </section>
-  </main>
+        <label for="stopBits">Bits de parada:</label>
+        <select id="stopBits">
+            <option value="1" selected>1</option>
+            <option value="2">2</option>
+        </select>
 
-  <footer>
-    <p>Sitio de ejemplo alojado gratuitamente en GitHub Pages — caso práctico de Cloud Computing.</p>
-  </footer>
+        <label for="parity">Paridad:</label>
+        <select id="parity">
+            <option value="none" selected>Ninguna</option>
+            <option value="even">Par (Even)</option>
+            <option value="odd">Impar (Odd)</option>
+        </select>
+
+        <label for="flowControl">Control de flujo:</label>
+        <select id="flowControl">
+            <option value="none" selected>Ninguno</option>
+            <option value="xonxoff">XON/XOFF</option>
+            <option value="hardware">RTS/CTS</option>
+        </select>
+
+        <label for="enablePass">Enable:</label>
+        <input id="enablePass" type="password" placeholder="(opcional)" autocomplete="off">
+
+        <button id="btnAdd">Agregar equipo</button>
+        <span id="estadoGlobal" class="estado"></span>
+    </div>
+
+    <!-- Una pestaña por puerto COM -->
+    <div id="sesionTabs" class="stabs" role="tablist"></div>
+    <p id="sinSesiones" class="vacio">Presiona «Agregar equipo» y elige un puerto COM para abrir la primera pestaña. Los parámetros de conexión (por defecto 9600, 8 bits, 1 de parada, sin paridad ni control de flujo, que es lo habitual en equipos Cisco) y la contraseña enable se toman al momento de agregar cada equipo.</p>
+    <div id="sesiones"></div>
+
+    <!-- Lógica de JavaScript -->
+    <script src="app.js"></script>
 </body>
 </html>
