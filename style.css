@@ -1,46 +1,166 @@
-* { box-sizing: border-box; }
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  margin: 0;
-  color: #2b2b2b;
-  background: #faf9f6;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    padding: 20px;
 }
-header {
-  background: #274c33;
-  color: white;
-  padding: 40px 20px;
-  text-align: center;
+.toolbar {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
 }
-header h1 { margin: 0 0 8px 0; }
-nav {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  background: #1c3624;
-  padding: 12px;
+select, button, input {
+    padding: 8px 12px;
+    font-size: 14px;
 }
-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
+.estado { margin-left: auto; font-size: 14px; color: #555; }
+.estado.ok { color: #1b7f3b; }
+.estado.error { color: #b3261e; }
+.estado.trabajando { color: #8a5a00; }
+
+/* Pestañas de sesión */
+.stabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.stab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 6px 8px 14px;
+    background: #dcdce6;
+    border: 1px solid #bbb;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    font-size: 14px;
 }
-nav a:hover { text-decoration: underline; }
-main {
-  max-width: 700px;
-  margin: 30px auto;
-  padding: 0 20px;
+.stab.activa { background: #fff; font-weight: bold; }
+.stab.caida .stab-nombre { color: #b3261e; text-decoration: line-through; }
+.stab-cerrar {
+    border: none;
+    background: transparent;
+    padding: 0 6px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 4px;
 }
-section {
-  margin-bottom: 32px;
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+.stab-cerrar:hover { background: #e9c9c6; }
+
+.sesion {
+    background: #fff;
+    border: 1px solid #bbb;
+    border-radius: 0 8px 8px 8px;
+    padding: 15px;
 }
-h2 { color: #274c33; margin-top: 0; }
-footer {
-  text-align: center;
-  padding: 16px;
-  font-size: 0.85em;
-  color: #666;
+.sesion[hidden] { display: none; }
+.sesion-barra { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+
+/* Subpestañas Equipo / CLI */
+.subtabs { display: flex; gap: 4px; }
+.subtab {
+    border: 1px solid #ccc;
+    background: #e6e6ee;
+    border-radius: 6px;
+    cursor: pointer;
 }
+.subtab.activa { background: #2b3a67; color: #fff; border-color: #2b3a67; }
+.vista[hidden] { display: none; }
+
+/* Panel Equipo */
+.panel section { margin-bottom: 24px; }
+.panel h3 { margin: 0 0 10px; font-size: 16px; }
+.info { display: grid; grid-template-columns: 160px 1fr; gap: 6px 12px; margin: 0; }
+.info dt { color: #555; }
+.info dd { margin: 0; word-break: break-all; }
+.resumen { color: #444; font-size: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #e3e3e8; }
+th { background: #f0f0f6; }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.badge.ok { background: #d8f2e0; color: #14532d; }
+.badge.down { background: #fde0de; color: #8c1d18; }
+.badge.off { background: #e6e6ea; color: #444; }
+.vacio { color: #666; }
+.vacio.error { color: #b3261e; }
+details pre { background: #f6f6f8; padding: 10px; overflow: auto; max-height: 300px; }
+
+/* Botones de comandos agrupados */
+.comandos { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.grupo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.grupo-titulo { width: 210px; font-size: 13px; font-weight: bold; color: #444; }
+.grupo button { padding: 5px 10px; font-size: 13px; }
+
+/* Contenedor donde xterm inyectará la consola */
+.terminal-container {
+    width: 100%;
+    height: 600px;
+    background-color: #000;
+    border-radius: 8px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* Herramientas de la CLI: copiar/pegar, guardar sesión, progreso */
+.herramientas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.herramientas button { padding: 5px 10px; font-size: 13px; }
+.separador { width: 1px; height: 22px; background: #ccc; margin: 0 4px; }
+.progreso { font-size: 13px; color: #555; }
+
+/* Script de comandos */
+details.script { margin-bottom: 12px; border: 1px solid #ddd; border-radius: 6px; padding: 8px 12px; background: #fafafc; }
+details.script summary { cursor: pointer; font-size: 14px; font-weight: bold; }
+.script-texto {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 10px;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    padding: 8px;
+    resize: vertical;
+}
+.script-opciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 8px; font-size: 13px; }
+.script-opciones input[type="number"] { width: 70px; padding: 4px 6px; font-size: 13px; }
+.script-opciones input[type="file"] { font-size: 13px; padding: 0; }
+
+/* Selector de modo (Profesional / Laboratorio) */
+.modo-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+.btn-modo {
+    font-size: 18.2px;
+    padding: 10.4px 15.6px;
+    border: 1px solid #ccc;
+    background: #e6e6ee;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: font-size 0.25s, padding 0.25s;
+}
+.btn-modo.activo { background: #2b3a67; color: #fff; border-color: #2b3a67; }
+.modo-barra.reducida .btn-modo { font-size: 13px; padding: 5px 10px; }
+.modo-ayuda { font-size: 14px; color: #555; }
+.modo-ayuda[hidden] { display: none; }
+.toolbar.bloqueada { opacity: 0.55; }
+
+/* Modo laboratorio */
+body.modo-lab .comandos,
+body.modo-lab details.script,
+body.modo-lab .btn-rtf { display: none !important; }
+
+/* Perfiles de botones (Diagnóstico / Seguridad / Configuración) */
+.perfiles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.perfiles-titulo { font-size: 13px; font-weight: bold; color: #444; margin-right: 4px; }
+.perfil {
+    border: 1px solid #ccc;
+    background: #e6e6ee;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 5px 12px;
+    font-size: 13px;
+}
+.perfil.activa { background: #2b3a67; color: #fff; border-color: #2b3a67; }
+.grupo-nota { flex-basis: 100%; margin: 0 0 4px; font-size: 12px; color: #666; }
+.grupo .btn-todo { background: #fff3d6; border: 1px solid #d9a441; font-weight: bold; }
+.grupo .btn-todo:disabled { background: #f1ede2; border-color: #ddd; font-weight: normal; }
+.grupo button[data-off="1"] { text-decoration: line-through; }
