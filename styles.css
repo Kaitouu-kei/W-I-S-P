@@ -1,0 +1,285 @@
+:root {
+    --bg: #f4f4f9;
+    --surface: #fff;
+    --text: #000;
+    --muted: #555;
+    --muted-strong: #444;
+    --muted-soft: #666;
+    --border: #bbb;
+    --border-soft: #ccc;
+    --border-faint: #ddd;
+    --row-line: #e3e3e8;
+    --tab-bg: #dcdce6;
+    --soft-btn: #e6e6ee;
+    --th-bg: #f0f0f6;
+    --pre-bg: #f6f6f8;
+    --script-bg: #fafafc;
+    --accent: #2b3a67;
+    --accent-border: #2b3a67;
+    --accent-text: #fff;
+    --ok: #1b7f3b;
+    --error: #b3261e;
+    --warn: #8a5a00;
+    --close-hover: #e9c9c6;
+    --shadow: rgba(0,0,0,0.1);
+    --badge-ok-bg: #d8f2e0;   --badge-ok-fg: #14532d;
+    --badge-down-bg: #fde0de; --badge-down-fg: #8c1d18;
+    --badge-off-bg: #e6e6ea;  --badge-off-fg: #444;
+    --todo-bg: #fff3d6;       --todo-border: #d9a441;
+    --todo-off-bg: #f1ede2;   --todo-off-border: #ddd;
+}
+
+/* Tema oscuro (opcional): fondos oscuros y azules un poco más oscuros que los del tema claro */
+html.tema-oscuro {
+    color-scheme: dark;
+    --bg: #0f1119;
+    --surface: #181b27;
+    --text: #e3e6f0;
+    --muted: #a6adc2;
+    --muted-strong: #b9bfd1;
+    --muted-soft: #959cb3;
+    --border: #353c58;
+    --border-soft: #3a4263;
+    --border-faint: #2b3150;
+    --row-line: #2a2f45;
+    --tab-bg: #212538;
+    --soft-btn: #242a42;
+    --th-bg: #20253a;
+    --pre-bg: #12141e;
+    --script-bg: #141722;
+    --accent: #1f2c57;
+    --accent-border: #4a5fa8;
+    --accent-text: #fff;
+    --ok: #5fd58a;
+    --error: #f2867f;
+    --warn: #e2b455;
+    --close-hover: #5a2a30;
+    --shadow: rgba(0,0,0,0.5);
+    --badge-ok-bg: #123a23;   --badge-ok-fg: #9be3b3;
+    --badge-down-bg: #4a1c1f; --badge-down-fg: #f4aaa6;
+    --badge-off-bg: #2a2f45;  --badge-off-fg: #b5bbcf;
+    --todo-bg: #43361a;       --todo-border: #a37a22;
+    --todo-off-bg: #24232b;   --todo-off-border: #34343f;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    padding: 20px;
+}
+.toolbar {
+    background: var(--surface);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px var(--shadow);
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+select, button, input {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+.estado { margin-left: auto; font-size: 14px; color: var(--muted); }
+.estado.ok { color: var(--ok); }
+.estado.error { color: var(--error); }
+.estado.trabajando { color: var(--warn); }
+
+/* Pestañas de sesión */
+.stabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.stab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 6px 8px 14px;
+    background: var(--tab-bg);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    font-size: 14px;
+}
+.stab.activa { background: var(--surface); font-weight: bold; }
+.stab.caida .stab-nombre { color: var(--error); text-decoration: line-through; }
+.stab-cerrar {
+    border: none;
+    background: transparent;
+    padding: 0 6px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.stab-cerrar:hover { background: var(--close-hover); }
+
+.sesion {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0 8px 8px 8px;
+    padding: 15px;
+}
+.sesion[hidden] { display: none; }
+.sesion-barra { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+
+/* Subpestañas Equipo / CLI */
+.subtabs { display: flex; gap: 4px; }
+.subtab {
+    border: 1px solid var(--border-soft);
+    background: var(--soft-btn);
+    border-radius: 6px;
+    cursor: pointer;
+}
+.subtab.activa { background: var(--accent); color: var(--accent-text); border-color: var(--accent-border); }
+.vista[hidden] { display: none; }
+
+/* Panel Equipo */
+.panel section { margin-bottom: 24px; }
+.panel h3 { margin: 0 0 10px; font-size: 16px; }
+.info { display: grid; grid-template-columns: 160px 1fr; gap: 6px 12px; margin: 0; }
+.info dt { color: var(--muted); }
+.info dd { margin: 0; word-break: break-all; }
+.resumen { color: var(--muted-strong); font-size: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--row-line); }
+th { background: var(--th-bg); }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.badge.ok { background: var(--badge-ok-bg); color: var(--badge-ok-fg); }
+.badge.down { background: var(--badge-down-bg); color: var(--badge-down-fg); }
+.badge.off { background: var(--badge-off-bg); color: var(--badge-off-fg); }
+.vacio { color: var(--muted-soft); }
+.vacio.error { color: var(--error); }
+details pre { background: var(--pre-bg); padding: 10px; overflow: auto; max-height: 300px; }
+
+/* Botones de comandos agrupados */
+/* Sección «Inyección de comandos»: <details open>, contraíble y expandida por defecto */
+details.comandos { margin-bottom: 12px; border: 1px solid var(--border-faint); border-radius: 6px; padding: 8px 12px; background: var(--script-bg); }
+.comandos-resumen { cursor: pointer; font-size: 14px; font-weight: bold; }
+.comandos-cuerpo { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.grupo { display: grid; grid-template-columns: 210px 1fr; column-gap: 6px; row-gap: 4px; align-items: start; }
+.grupo-botones { display: flex; flex-wrap: wrap; gap: 6px; }
+.comandos-grupos { display: flex; flex-direction: column; gap: 10px; }
+.grupo + .grupo { border-top: 1px solid var(--border-faint); padding-top: 10px; }
+.grupo-titulo { line-height: 32px; font-size: 13px; font-weight: bold; color: var(--muted-strong); }
+/* Todos los botones de inyección de comandos tienen exactamente el mismo tamaño */
+.grupo button {
+    box-sizing: border-box;
+    width: 250px;
+    height: 32px;
+    padding: 0 10px;
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Contenedor donde xterm inyectará la consola */
+.terminal-container {
+    width: 100%;
+    height: 600px;
+    background-color: #000;
+    border-radius: 8px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* Herramientas de la CLI: copiar/pegar, guardar sesión, progreso */
+.herramientas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.herramientas button { padding: 5px 10px; font-size: 13px; }
+.separador { width: 1px; height: 22px; background: var(--border-soft); margin: 0 4px; }
+.progreso { font-size: 13px; color: var(--muted); }
+
+/* Script de comandos */
+details.script { margin-bottom: 12px; border: 1px solid var(--border-faint); border-radius: 6px; padding: 8px 12px; background: var(--script-bg); }
+details.script summary { cursor: pointer; font-size: 14px; font-weight: bold; }
+.script-texto {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 10px;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    padding: 8px;
+    resize: vertical;
+}
+.script-opciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 8px; font-size: 13px; }
+.script-opciones input[type="number"] { width: 70px; padding: 4px 6px; font-size: 13px; }
+.script-opciones input[type="file"] { font-size: 13px; padding: 0; }
+
+/* Selector de modo (Profesional / Laboratorio) */
+.modo-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+.btn-modo {
+    font-size: 18.2px;
+    padding: 10.4px 15.6px;
+    border: 1px solid var(--border-soft);
+    background: var(--soft-btn);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: font-size 0.25s, padding 0.25s;
+}
+.btn-modo.activo { background: var(--accent); color: var(--accent-text); border-color: var(--accent-border); }
+.modo-barra.reducida .btn-modo { font-size: 13px; padding: 5px 10px; }
+.modo-ayuda { font-size: 14px; color: var(--muted); }
+.modo-ayuda[hidden] { display: none; }
+.toolbar.bloqueada { opacity: 0.55; }
+
+/* Modo laboratorio */
+body.modo-lab .comandos,
+body.modo-lab details.script,
+body.modo-lab .btn-rtf { display: none !important; }
+
+/* Perfiles de botones (Diagnóstico / Seguridad / Configuración) */
+.perfiles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.perfiles-titulo { font-size: 13px; font-weight: bold; color: var(--muted-strong); margin-right: 4px; }
+.perfil {
+    border: 1px solid var(--border-soft);
+    background: var(--soft-btn);
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 5px 12px;
+    font-size: 13px;
+}
+.perfil.activa { background: var(--accent); color: var(--accent-text); border-color: var(--accent-border); }
+.grupo-nota { grid-column: 2; margin: 0 0 4px; font-size: 12px; color: var(--muted-soft); }
+.grupo .btn-todo { background: var(--todo-bg); border: 1px solid var(--todo-border); font-weight: bold; }
+.grupo .btn-todo:disabled { background: var(--todo-off-bg); border-color: var(--todo-off-border); font-weight: normal; }
+.grupo button[data-off="1"] { text-decoration: line-through; }
+
+/* Botón basculante claro / oscuro */
+.btn-tema {
+    margin-left: auto;
+    font-size: 13px;
+    padding: 6px 12px;
+    border: 1px solid var(--border-soft);
+    background: var(--soft-btn);
+    color: var(--text);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Controles nativos en tema oscuro (en el claro se conserva el aspecto actual) */
+html.tema-oscuro select,
+html.tema-oscuro input,
+html.tema-oscuro textarea,
+html.tema-oscuro button {
+    background: var(--soft-btn);
+    color: var(--text);
+    border: 1px solid var(--border-soft);
+    border-radius: 4px;
+}
+html.tema-oscuro button:disabled { opacity: 0.5; }
+html.tema-oscuro .stab { color: var(--text); }
+html.tema-oscuro .stab-cerrar { background: transparent; border: none; }
+html.tema-oscuro .stab-cerrar:hover { background: var(--close-hover); }
+html.tema-oscuro .subtab,
+html.tema-oscuro .perfil,
+html.tema-oscuro .btn-modo,
+html.tema-oscuro .btn-tema { border-radius: 6px; }
+html.tema-oscuro .subtab.activa,
+html.tema-oscuro .perfil.activa,
+html.tema-oscuro .btn-modo.activo { background: var(--accent); color: var(--accent-text); border-color: var(--accent-border); }
+html.tema-oscuro .grupo .btn-todo { background: var(--todo-bg); border-color: var(--todo-border); color: #ffe3a0; }
+html.tema-oscuro .grupo .btn-todo:disabled { background: var(--todo-off-bg); border-color: var(--todo-off-border); color: var(--muted); }
+html.tema-oscuro .terminal-container { border: 1px solid var(--border); }
+html.tema-oscuro .script-texto { background: var(--pre-bg); }
