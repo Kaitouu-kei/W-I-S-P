@@ -21,7 +21,6 @@ Plataforma web que permite la administración de equipos de red (routers y switc
 
 - Navegador basado en Chromium (Google Chrome, Microsoft Edge, Opera)
 - Conexión HTTPS (proporcionada por GitHub Pages)
-- Adaptador USB-Serial (FTDI, CH340)
 - Cable de consola Cisco
 
 ## Uso
