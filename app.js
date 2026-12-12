@@ -171,8 +171,8 @@ function detectarTipo(texto) {
     return 'desconocido';
 }
 //  Perfiles de botones
-//    grupo.cfg  → los comandos van dentro de "configure terminal" (… "end" al final)
-//    grupo.todo → muestra el botón "Aplicar todo" (con confirmación)
+//    grupo.cfg  -> los comandos van dentro de "configure terminal" (… "end" al final)
+//    grupo.todo -> muestra el botón "Aplicar todo" (con confirmación)
 //    item: { c: 'comando' } o { l: 'etiqueta', cmds: [...] }, d = descripción, off = motivo si está desactivado
 const PERFIL_SEGURIDAD_NAT = {
     grupo: 'NAT: temporizadores (router y switch)', cfg: true, todo: true,
@@ -622,15 +622,18 @@ class SesionSerial {
             </div>
             <div class="vista vista-equipo"><div class="panel"></div></div>
             <div class="vista vista-cli">
-                <div class="comandos">
-                    <div class="perfiles">
-                        <span class="perfiles-titulo">Perfil:</span>
-                        <button class="perfil activa" data-perfil="diagnostico">Diagnóstico</button>
-                        <button class="perfil" data-perfil="seguridad">Seguridad</button>
-                        <button class="perfil" data-perfil="configuracion">Configuración</button>
+                <details class="comandos" open>
+                    <summary class="comandos-resumen">Inyección de comandos</summary>
+                    <div class="comandos-cuerpo">
+                        <div class="perfiles">
+                            <span class="perfiles-titulo">Perfil:</span>
+                            <button class="perfil activa" data-perfil="diagnostico">Diagnóstico</button>
+                            <button class="perfil" data-perfil="seguridad">Seguridad</button>
+                            <button class="perfil" data-perfil="configuracion">Configuración</button>
+                        </div>
+                        <div class="comandos-grupos"></div>
                     </div>
-                    <div class="comandos-grupos"></div>
-                </div>
+                </details>
                 <div class="herramientas">
                     <button class="btn-copiar" title="Copia el texto seleccionado en la terminal (Ctrl+Shift+C)">Copiar selección</button>
                     <button class="btn-pegar" title="Pega el portapapeles en el equipo (Ctrl+V)">Pegar</button>
@@ -750,13 +753,17 @@ class SesionSerial {
             titulo.className = 'grupo-titulo';
             titulo.textContent = g.grupo;
             grupo.appendChild(titulo);
+            const botones = document.createElement('div');   // columna de botones: al ajustarse de línea mantienen el mismo margen
+            botones.className = 'grupo-botones';
+            grupo.appendChild(botones);
 
             g.items.forEach((it) => {
                 const cmds = it.cmds || [it.c];
                 const cfg = it.cfg ?? g.cfg ?? false;
                 const btn = document.createElement('button');
                 btn.textContent = it.l || cmds[0].replace(/\{\w+\}/g, '…');
-                btn.title = it.off || it.d || cmds.join(' ; ');
+                // El botón tiene tamaño fijo y puede recortar el texto: el tooltip muestra el texto completo
+                btn.title = btn.textContent + (it.off || it.d ? '\n' + (it.off || it.d) : '');
                 btn.dataset.off = it.off ? '1' : '0';
                 btn.disabled = true;
                 btn.addEventListener('click', async () => {
@@ -766,7 +773,7 @@ class SesionSerial {
                     this.mostrarVista('cli');
                     await this.enviarComandos(resueltos, cfg);
                 });
-                grupo.appendChild(btn);
+                botones.appendChild(btn);
             });
 
             if (g.todo && g.items.length) {
@@ -784,7 +791,7 @@ class SesionSerial {
                     this.mostrarVista('cli');
                     await this.enviarComandos(resueltos, g.cfg ?? false);
                 });
-                grupo.appendChild(todo);
+                botones.appendChild(todo);
             }
 
             if (g.nota) {
@@ -1481,3 +1488,14 @@ if ('serial' in navigator) {
 }
 
 actualizarVacio();
+
+// ===== Tema claro / oscuro (claro por defecto; la elección se recuerda en este navegador) =====
+const btnTema = $('btnTema');
+function aplicarTema(oscuro, guardar) {
+    document.documentElement.classList.toggle('tema-oscuro', oscuro);
+    btnTema.textContent = oscuro ? '☀ Modo claro' : '☾ Modo oscuro';
+    btnTema.title = oscuro ? 'Volver al tema claro' : 'Cambiar al tema oscuro';
+    if (guardar) { try { localStorage.setItem('tema', oscuro ? 'oscuro' : 'claro'); } catch { } }
+}
+aplicarTema(document.documentElement.classList.contains('tema-oscuro'), false);
+btnTema.addEventListener('click', () => aplicarTema(!document.documentElement.classList.contains('tema-oscuro'), true));
