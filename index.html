@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prototipo</title>
+    <title>Web Interface Serial Port</title>
     <!-- Importar estilos y librería xterm.js desde CDN -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" />
     <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Aplica el tema guardado antes de pintar (evita el parpadeo). Por defecto: claro -->
+    <script>try { if (localStorage.getItem('tema') === 'oscuro') document.documentElement.classList.add('tema-oscuro'); } catch (e) { }</script>
 </head>
 <body>
 
@@ -17,6 +19,7 @@
         <button id="btnModoPro" class="btn-modo" aria-pressed="false" title="Botones de diagnóstico, script .txt y guardado en PDF o RTF">Modo profesional</button>
         <button id="btnModoLab" class="btn-modo" aria-pressed="false" title="Sin inyección de comandos ni guardado RTF; inicia siempre en CLI">Modo laboratorio</button>
         <span id="modoAyuda" class="modo-ayuda">Elige un modo para comenzar.</span>
+        <button id="btnTema" class="btn-tema" title="Cambiar entre tema claro y oscuro">☾ Modo oscuro</button>
     </div>
 
     <div id="toolbar" class="toolbar">
