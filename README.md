@@ -35,6 +35,7 @@ Plataforma web que permite la administración de equipos de red (routers y switc
 
 - Chips como los de la familia de CH340
 - PL2303TA
+
 Estos chips adaptadores pueden causar problemas ya sea en la conexión o problemas en la re conexión a equipos.
 
 ## Desarrollo Local
